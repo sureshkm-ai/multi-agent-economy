@@ -1,8 +1,5 @@
-# Unfixable vulnerabilities - cannot be patched due to dependency constraints
 CVE-2026-0994
 CVE-2025-64439
 CVE-2025-62727
 CVE-2025-54121
-
-# False positives - already fixed but scanners incorrectly flag
 CVE-2025-6985
