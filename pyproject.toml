@@ -9,6 +9,7 @@ homepage = "https://github.com/sureshkm-ai/multi-agent-economy"
 repository = "https://github.com/sureshkm-ai/multi-agent-economy"
 documentation = "https://github.com/sureshkm-ai/multi-agent-economy/blob/main/docs"
 keywords = ["multi-agent", "simulation", "economics", "llm", "langchain", "langgraph"]
+package-mode = false
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
