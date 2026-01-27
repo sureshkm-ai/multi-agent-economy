@@ -255,6 +255,7 @@ pytest-timeout = "^2.3.0"
 black = "^24.10.0"               # Code formatting
 isort = "^5.13.0"                # Import sorting
 ruff = "^0.8.0"                  # Fast linter (replaces flake8, pylint)
+flake8 = "^7.1.0"                # Traditional linter (for CI compatibility)
 mypy = "^1.13.0"                 # Type checking
 bandit = "^1.8.0"                # Security linting
 
