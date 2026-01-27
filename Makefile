@@ -42,6 +42,40 @@ clean:
 	find . -type d -name ".mypy_cache" -exec rm -rf {} +
 	rm -rf build/ dist/ htmlcov/ .coverage
 
+# Data generation
+.PHONY: generate-data
+generate-data:
+	poetry run python scripts/generate_synthetic_data.py --agents 100 --history-days 30
+
+# Run simulation
+.PHONY: run-sim
+run-sim:
+	poetry run python scripts/run_simulation.py --days 30 --mode interactive
+
+# Run experiments
+.PHONY: experiments
+experiments:
+	poetry run python scripts/run_experiments.py --config configs/experiments/baseline.yaml
+
+# Reset simulation
+.PHONY: reset
+reset:
+	poetry run python scripts/reset_simulation.py --confirm
+
+# Analyze results
+.PHONY: analyze
+analyze:
+	poetry run python scripts/evaluate_metrics.py --output-dir data/outputs
+
+# Quick demo
+.PHONY: demo
+demo: generate-data run-sim
+
+# Full setup (everything from scratch)
+.PHONY: setup-full
+setup-full: install generate-data
+	@echo "✅ Full setup complete. Run 'make run-sim' to start!"
+
 docker-build:
 	docker build -t agentic-ai-app:latest .
 

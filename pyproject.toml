@@ -1,7 +1,7 @@
 [project]
-name = "project-name"  # Replace when using template
+name = "multi-agent-economy"  # Replace when using template
 version = "0.1.0"
-description = "Production Agentic AI System"  # Replace when using template
+description = "Multi Agent economy simulation with 100 agents"  # Replace when using template
 authors = [
     {name = "Suresh Kumar Maddala", email = "msk88.in@gmail.com"}
 ]
@@ -32,6 +32,27 @@ dependencies = [
     "rich>=13.9.4,<14.0.0",
     "loguru>=0.7.0,<0.8.0",
     "pyyaml>=6.0.2,<7.0.0",
+    
+    # NEW: Multi-agent simulation
+    "mesa"="^2.3.0"   # Agent-based modeling
+    "simpy"="^4.1.1"  # Discrete-event simulation
+    
+    # NEW: LLM providers (multi-model)
+    "anthropic"="^0.18.0"
+    "openai"="^1.12.0"
+    "google-generativeai"="^0.3.0"
+
+    # NEW: Vector store
+    "qdrant-client"="^1.7.0"
+
+    # NEW: Data & visualization
+    "polars"="^0.20.0"           # Fast dataframes
+    "plotly"="^5.18.0"           # Interactive charts
+    "altair"="^5.2.0"            # Streamlit-compatible viz
+
+    # NEW: Experiment tracking
+    "wandb"="^0.16.0"            # Weights & Biases
+    "mlflow"="^2.10.0"           # Experiment logging
 ]
 
 [project.optional-dependencies]
@@ -74,6 +95,8 @@ dev = [
     "mypy>=1.14.0,<2.0.0",
     "pre-commit>=4.0.0,<5.0.0",
     "jupyterlab>=4.3.0,<5.0.0",
+    "jupyter"="^1.0.0"
+    "ipywidgets"="^8.1.0"        # For interactive notebooks
 ]
 
 [tool.black]
