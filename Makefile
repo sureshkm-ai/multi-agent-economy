@@ -69,7 +69,7 @@ update: ## Update all poetry dependencies
 
 lock: ## Generate poetry.lock file without installing
 	@echo "$(BLUE)Generating lock file...$(NC)"
-	poetry lock --no-update
+	poetry lock
 	@echo "$(GREEN)✓ Lock file generated$(NC)"
 
 ##@ Data Generation
@@ -160,6 +160,20 @@ security: ## Run security checks with bandit
 	@echo "$(BLUE)Running security checks...$(NC)"
 	poetry run bandit -r src/
 	@echo "$(GREEN)✓ Security scan complete$(NC)"
+
+security-audit: ## Run pip-audit for dependency vulnerabilities
+	@echo "$(BLUE)Running dependency security audit...$(NC)"
+	pip install pip-audit
+	pip-audit
+	@echo "$(GREEN)✓ Dependency audit complete$(NC)"
+
+security-update: ## Update dependencies to fix security vulnerabilities
+	@echo "$(BLUE)Running security update...$(NC)"
+	chmod +x update_security.sh
+	./update_security.sh
+
+security-all: security security-audit ## Run all security checks
+	@echo "$(GREEN)✓ All security checks passed$(NC)"
 
 quality: format lint typecheck ## Run all code quality checks
 	@echo "$(GREEN)✓ All quality checks passed$(NC)"

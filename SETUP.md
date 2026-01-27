@@ -346,7 +346,7 @@ poetry config installer.timeout 600
 
 # Clear cache and retry
 poetry cache clear . --all
-poetry lock --no-update
+poetry lock
 ```
 
 ---
@@ -375,8 +375,8 @@ poetry update
 # Update specific package
 poetry update langchain
 
-# Update and regenerate lock file
-poetry lock --no-update
+# Regenerate lock file
+poetry lock
 ```
 
 ---
